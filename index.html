@@ -1,194 +1,1441 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="01HRqWtjUsmDecQz8HpP9tvb6GijCY82LLE2P_x8dWo" />
-  <title>PRIME X - TECH (@dimnic) | Developer Portfolio</title>
-  
-  <!-- SEO Meta Tags for Google Search -->
-  <meta name="description" content="PRIME X - TECH (@dimnic) — Professional Developer specializing in Python, React, Web Development, AI, and Robotics.">
-  <meta name="keywords" content="PRIME X TECH, PRIME X - TECH, dimnic, Python Developer, React, Web Development, AI, Robotics, GitHub">
+
+  <meta name="google-site-verification" content="01HRqWtjUsmDecQz8HpP9tvb6GijCY82LLE2P_x8dWo">
+
+  <title>PRIME X - TECH | Developer Portfolio</title>
+
+  <meta name="description" content="PRIME X - TECH (@dimnic) — Software developer building modern applications, intelligent systems, automation tools and innovative digital experiences.">
+
+  <meta name="keywords" content="PRIME X TECH, dimnic, Python Developer, React Developer, JavaScript, AI, Robotics, Web Development">
+
   <meta name="author" content="PRIME X - TECH">
+  <meta name="theme-color" content="#080b14">
 
-  <!-- Paste your Google Search Console verification tag right below this line -->
-  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PRIME X - TECH | Digital Portfolio">
+  <meta property="og:description" content="Building modern tools, intelligent systems and innovative digital experiences.">
+  <meta property="og:image" content="https://github.com/dimnic.png">
+  <meta property="og:url" content="https://dimnic.github.io">
 
-  <!-- Structured Data so Google recognizes your brand & GitHub profile -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PRIME X - TECH">
+  <meta name="twitter:description" content="Developer. Creator. Innovator.">
+  <meta name="twitter:image" content="https://github.com/dimnic.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "PRIME X - TECH",
     "alternateName": "dimnic",
-    "url": "https://github.io",
-    "sameAs": [
-      "https://github.com"
-    ],
+    "url": "https://dimnic.github.io",
+    "image": "https://github.com/dimnic.png",
+    "sameAs": ["https://github.com/dimnic"],
     "jobTitle": "Software Developer",
-    "knowsAbout": ["Python", "React", "Web Development", "Artificial Intelligence", "Robotics"]
+    "knowsAbout": [
+      "Python",
+      "React",
+      "JavaScript",
+      "Web Development",
+      "Artificial Intelligence",
+      "Robotics"
+    ]
   }
   </script>
 
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --btn-bg: #238636;
-      --btn-hover: #2ea043;
+      --bg: #080b14;
+      --surface: rgba(255,255,255,.045);
+      --surface-hover: rgba(255,255,255,.085);
+      --glass: rgba(18,22,38,.64);
+      --border: rgba(255,255,255,.105);
+      --text: #f5f7ff;
+      --muted: #929bb1;
+      --accent: #72e5ff;
+      --accent2: #9c83ff;
+      --glow: rgba(91,210,255,.17);
+      --nav: rgba(12,15,27,.72);
+      --shadow: 0 25px 80px rgba(0,0,0,.28);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    [data-theme="light"] {
+      --bg: #f3f6fc;
+      --surface: rgba(255,255,255,.64);
+      --surface-hover: rgba(255,255,255,.95);
+      --glass: rgba(255,255,255,.76);
+      --border: rgba(20,35,65,.11);
+      --text: #11182a;
+      --muted: #68738c;
+      --accent: #008eae;
+      --accent2: #7356e9;
+      --glow: rgba(0,155,190,.12);
+      --nav: rgba(245,248,255,.76);
+      --shadow: 0 25px 80px rgba(40,55,90,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      display: flex;
-      justify-content: center;
-      padding: 40px 20px;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+      transition: background .4s, color .4s;
     }
-    .container {
-      max-width: 720px;
-      width: 100%;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .profile-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      text-align: center;
-      margin-bottom: 24px;
+
+    button {
+      font: inherit;
     }
-    .avatar {
-      width: 110px;
-      height: 110px;
+
+    ::selection {
+      background: var(--accent);
+      color: #07101b;
+    }
+
+    /* BACKGROUND */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      width: 480px;
+      height: 480px;
       border-radius: 50%;
-      border: 3px solid var(--accent);
+      filter: blur(110px);
+      opacity: .15;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      background: #008dff;
+      top: -220px;
+      left: -160px;
+    }
+
+    .orb.two {
+      background: #8055ff;
+      right: -200px;
+      top: 35%;
+      animation-delay: -5s;
+    }
+
+    .orb.three {
+      background: #00d9cc;
+      left: 30%;
+      bottom: -300px;
+      animation-delay: -8s;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .035;
+      background-image:
+        linear-gradient(var(--text) 1px, transparent 1px),
+        linear-gradient(90deg, var(--text) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+
+    @keyframes float {
+      from { transform: translate(0,0) scale(1); }
+      to { transform: translate(70px,50px) scale(1.2); }
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: fixed;
+      z-index: 1000;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1120px, calc(100% - 40px));
+      min-height: 72px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--nav);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(25px) saturate(160%);
+      -webkit-backdrop-filter: blur(25px) saturate(160%);
+      box-shadow: var(--shadow);
+      transition: background .3s, border .3s;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.7px;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      color: #08101b;
+      font-weight: 900;
+      box-shadow: 0 0 24px var(--glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: color .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      transform: translateY(-3px);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* GENERAL */
+
+    .container {
+      width: min(1050px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
       margin-bottom: 16px;
     }
-    h1 {
-      font-size: 1.8rem;
-      letter-spacing: 0.5px;
+
+    .eyebrow::before {
+      content: '';
+      width: 23px;
+      height: 1px;
+      background: var(--accent);
     }
-    .handle {
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px,5vw,49px);
+      letter-spacing: -2px;
+      line-height: 1.2;
+    }
+
+    .section-heading p {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 12px;
+      max-width: 560px;
+      margin-top: 13px;
+      font-size: 14px;
     }
-    .bio {
-      font-size: 1.05rem;
-      max-width: 540px;
-      margin: 0 auto 20px;
+
+    .gradient {
+      background: linear-gradient(110deg,var(--accent),var(--accent2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
     }
-    .tags {
+
+    /* HERO */
+
+    .hero {
+      min-height: 790px;
+      padding-top: 180px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 24px;
+      position: relative;
     }
-    .tag {
-      background: rgba(88, 166, 255, 0.12);
-      color: var(--accent);
-      border: 1px solid rgba(88, 166, 255, 0.3);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      color: var(--muted);
+      backdrop-filter: blur(15px);
+      margin-bottom: 35px;
+      animation: appear .8s both;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #37df9a;
+      box-shadow: 0 0 14px #37df9a;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .4; transform: scale(.7); }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: clamp(65px,11vw,120px);
+      font-weight: 700;
+      letter-spacing: -8px;
+      line-height: .94;
+      animation: appear .9s .1s both;
+    }
+
+    .hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+    }
+
+    .hero h1 small {
+      display: block;
+      font-size: clamp(18px,3vw,27px);
+      letter-spacing: 13px;
+      margin-top: 20px;
+      color: var(--muted);
       font-weight: 500;
     }
+
+    .hero-description {
+      max-width: 590px;
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 16px;
+      animation: appear .9s .2s both;
+    }
+
+    .hero-description strong {
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 35px;
+      animation: appear .9s .3s both;
+    }
+
     .btn {
-      display: inline-block;
-      background: var(--btn-bg);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 22px;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background 0.2s;
+      min-height: 51px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 23px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .3s, box-shadow .3s, background .3s;
     }
-    .btn:hover { background: var(--btn-hover); }
-    h2 {
-      font-size: 1.2rem;
-      margin-bottom: 14px;
-      color: var(--text);
+
+    .btn:hover {
+      transform: translateY(-4px);
     }
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+
+    .btn-primary {
+      background: linear-gradient(110deg,var(--accent),#8bbcff);
+      color: #07101b;
+      box-shadow: 0 10px 30px var(--glow);
     }
-    .project-card {
-      background: var(--card);
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px var(--glow);
+    }
+
+    .btn-glass {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
-      text-decoration: none;
+      background: var(--surface);
       color: var(--text);
-      transition: border-color 0.2s, transform 0.2s;
+      backdrop-filter: blur(15px);
     }
-    .project-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+
+    .btn-glass:hover {
+      background: var(--surface-hover);
     }
-    .project-title {
+
+    .hero-bottom {
+      margin-top: 90px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero-bottom span {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* GLASS CARDS */
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: var(--shadow);
+      transition: transform .35s, border-color .35s, background .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg,rgba(255,255,255,.07),transparent 40%);
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-7px);
+      border-color: color-mix(in srgb,var(--accent) 40%,transparent);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+    }
+
+    .about-main {
+      padding: 34px;
+    }
+
+    .about-main h3 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: 26px;
+      margin-bottom: 17px;
+    }
+
+    .about-main p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .about-main p strong {
+      color: var(--text);
+    }
+
+    .about-side {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
       color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
+      background: var(--glow);
+      border: 1px solid var(--border);
     }
-    .project-desc {
-      font-size: 0.88rem;
+
+    .info-row small {
+      display: block;
       color: var(--muted);
+      font-size: 11px;
     }
-    footer {
+
+    .info-row strong {
+      font-size: 13px;
+    }
+
+    /* TECH */
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .tech-card {
+      min-height: 125px;
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tech-card i {
+      font-size: 26px;
+      color: var(--accent);
+      transition: transform .3s;
+    }
+
+    .tech-card:hover i {
+      transform: scale(1.2) rotate(-8deg);
+    }
+
+    .tech-card strong {
+      font-size: 13px;
+    }
+
+    .tech-card span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      min-height: 265px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--glow);
+      border: 1px solid var(--border);
+      font-size: 19px;
+    }
+
+    .project-link {
+      color: var(--muted);
+      transition: .3s;
+    }
+
+    .project-card:hover .project-link {
+      color: var(--accent);
+      transform: translate(3px,-3px);
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 12px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 23px;
+    }
+
+    .project-tags span {
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      padding: 55px 30px;
       text-align: center;
-      margin-top: 32px;
-      font-size: 0.85rem;
+      background:
+        radial-gradient(ellipse at top, var(--glow),transparent 70%),
+        var(--glass);
+    }
+
+    .contact-card h2 {
+      font-family: 'Space Grotesk',sans-serif;
+      font-size: clamp(32px,5vw,49px);
+      letter-spacing: -2px;
+      margin-bottom: 14px;
+    }
+
+    .contact-card p {
       color: var(--muted);
+      font-size: 14px;
+      max-width: 500px;
+      margin: 0 auto 27px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .socials a {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--muted);
+      transition: .3s;
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      color: var(--accent);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(15px);
+      transition: .3s;
+      z-index: 500;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* SCROLL ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:800px) {
+      .nav-links {
+        position: absolute;
+        top: 82px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--nav);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        backdrop-filter: blur(25px);
+      }
+
+      .nav-links.open {
+        display: flex;
+        animation: appear .25s both;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 13px;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 720px;
+      }
+    }
+
+    @media(max-width:560px) {
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .navbar {
+        width: calc(100% - 24px);
+        top: 12px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .hero {
+        min-height: 720px;
+        padding-top: 150px;
+      }
+
+      .hero h1 {
+        font-size: clamp(55px,15vw,85px);
+        letter-spacing: -5px;
+      }
+
+      .hero h1 small {
+        letter-spacing: 8px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .hero-bottom {
+        margin-top: 60px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .tech-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-main,.about-side {
+        padding: 24px;
+      }
+
+      .contact-card {
+        padding: 40px 20px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="profile-card">
-      <img class="avatar" src="https://githubusercontent.com" alt="PRIME X - TECH Avatar">
-      <h1>PRIME X - TECH</h1>
-      <div class="handle">@dimnic</div>
-      <p class="bio">PRIME — Professional Developer building modern tools and intelligent systems across web, automation, and AI.</p>
-      
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">React</span>
-        <span class="tag">Web Development</span>
-        <span class="tag">AI</span>
-        <span class="tag">Robotics</span>
+
+  <div class="background" aria-hidden="true">
+    <div class="grid-bg"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <!-- NAVIGATION -->
+
+  <nav class="navbar" aria-label="Main navigation">
+
+    <a href="#home" class="brand">
+      <span class="brand-icon">P.</span>
+      PRIME X - TECH
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Expertise</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+
+      <button class="icon-btn" id="themeToggle"
+        aria-label="Switch color theme" title="Switch theme">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+
+      <button class="icon-btn menu-btn" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero container" id="home">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          <span class="live-dot"></span>
+          Open to collaborations
+        </div>
+
+        <h1>
+          PRIME <span class="outline">X</span>
+          <small>TECH / DIGITAL INNOVATION</small>
+        </h1>
+
+        <p class="hero-description">
+          I build <strong>modern tools, intelligent systems and digital experiences</strong>
+          across software development, automation, artificial intelligence
+          and robotics. Turning ambitious ideas into functional technology.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="https://github.com/dimnic"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-primary">
+            <i class="fa-brands fa-github"></i>
+            Explore GitHub
+          </a>
+
+          <a href="#projects" class="btn btn-glass">
+            Discover my work
+            <i class="fa-solid fa-arrow-down"></i>
+          </a>
+
+        </div>
+
       </div>
 
-      <a class="btn" href="https://github.com" target="_blank" rel="noopener">View GitHub Profile</a>
-    </div>
+      <div class="hero-bottom">
+        <span><i class="fa-solid fa-code"></i> SOFTWARE DEVELOPMENT</span>
+        <span><i class="fa-solid fa-brain"></i> ARTIFICIAL INTELLIGENCE</span>
+        <span><i class="fa-solid fa-microchip"></i> TECHNOLOGY & INNOVATION</span>
+      </div>
 
-    <h2>Featured Repositories</h2>
-    <div class="projects">
-      <a class="project-card" href="https://github.com" target="_blank" rel="noopener">
-        <div class="project-title">CypherX-Ultra</div>
-        <div class="project-desc">Lightweight JavaScript project with multi-session support.</div>
-      </a>
-      <a class="project-card" href="https://github.com" target="_blank" rel="noopener">
-        <div class="project-title">PRIME-BXTC</div>
-        <div class="project-desc">JavaScript application built by PRIME X - TECH.</div>
-      </a>
-      <a class="project-card" href="https://github.com" target="_blank" rel="noopener">
-        <div class="project-title">PRIME-X-</div>
-        <div class="project-desc">Web & HTML project by PRIME X - TECH.</div>
-      </a>
-    </div>
+    </section>
 
-    <footer>
-      © 2026 PRIME X - TECH (@dimnic) • Hosted on GitHub Pages
-    </footer>
-  </div>
+    <!-- ABOUT -->
+
+    <section id="about">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">Introduction</span>
+          <h2>Beyond writing <span class="gradient">code.</span></h2>
+          <p>
+            Technology is more than functionality. It's about creating
+            solutions that make a difference.
+          </p>
+        </div>
+
+        <div class="about-grid">
+
+          <article class="glass-card about-main reveal">
+
+            <h3>I'm <span class="gradient">PRIME.</span></h3>
+
+            <p>
+              I'm a software developer passionate about building
+              modern applications, innovative tools and intelligent systems.
+            </p>
+
+            <p>
+              My interests span <strong>Python, JavaScript, React,
+              web technologies, artificial intelligence and robotics.</strong>
+            </p>
+
+            <p>
+              I enjoy exploring new technologies, solving technical
+              challenges and transforming ideas into real-world projects.
+            </p>
+
+          </article>
+
+          <div class="glass-card about-side reveal">
+
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-terminal"></i></div>
+              <div>
+                <small>Developer identity</small>
+                <strong>PRIME X - TECH</strong>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <small>GitHub username</small>
+                <strong>@dimnic</strong>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-laptop-code"></i></div>
+              <div>
+                <small>Primary focus</small>
+                <strong>Software & AI Development</strong>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon"><i class="fa-solid fa-globe"></i></div>
+              <div>
+                <small>Digital presence</small>
+                <strong>dimnic.github.io</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+
+    <section id="skills">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">My expertise</span>
+          <h2>Technologies I <span class="gradient">work with.</span></h2>
+          <p>
+            A growing collection of technologies and tools used
+            to bring ideas to life.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-brands fa-python"></i>
+            <strong>Python</strong>
+            <span>Programming & Automation</span>
+          </div>
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-brands fa-react"></i>
+            <strong>React</strong>
+            <span>Frontend Development</span>
+          </div>
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-brands fa-js"></i>
+            <strong>JavaScript</strong>
+            <span>Web Applications</span>
+          </div>
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-brands fa-html5"></i>
+            <strong>HTML5 & CSS3</strong>
+            <span>Web Design & Interfaces</span>
+          </div>
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-solid fa-brain"></i>
+            <strong>Artificial Intelligence</strong>
+            <span>Intelligent Systems</span>
+          </div>
+
+          <div class="glass-card tech-card reveal">
+            <i class="fa-solid fa-robot"></i>
+            <strong>Robotics</strong>
+            <span>Automation & Innovation</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <span class="eyebrow">Selected work</span>
+          <h2>Things I've <span class="gradient">built.</span></h2>
+          <p>
+            A selection of projects from my development journey.
+            Explore the source code and discover more.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <a class="glass-card project-card reveal"
+             href="https://github.com/dimnic/CypherX-Ultra"
+             target="_blank" rel="noopener noreferrer">
+
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square project-link"></i>
+            </div>
+
+            <h3>CypherX Ultra</h3>
+
+            <p>
+              Lightweight JavaScript project featuring multi-session
+              support and application functionality.
+            </p>
+
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>Development</span>
+              <span>GitHub</span>
+            </div>
+
+          </a>
+
+          <a class="glass-card project-card reveal"
+             href="https://github.com/dimnic/PRIME-BXTC"
+             target="_blank" rel="noopener noreferrer">
+
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square project-link"></i>
+            </div>
+
+            <h3>PRIME-BXTC</h3>
+
+            <p>
+              A JavaScript application developed under
+              the PRIME X - TECH identity.
+            </p>
+
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>Application</span>
+              <span>Development</span>
+            </div>
+
+          </a>
+
+          <a class="glass-card project-card reveal"
+             href="https://github.com/dimnic/PRIME-X-"
+             target="_blank" rel="noopener noreferrer">
+
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square project-link"></i>
+            </div>
+
+            <h3>PRIME X</h3>
+
+            <p>
+              Web development project built with HTML
+              and modern frontend technologies.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>Web Development</span>
+            </div>
+
+          </a>
+
+          <a class="glass-card project-card reveal"
+             href="https://github.com/dimnic"
+             target="_blank" rel="noopener noreferrer">
+
+            <div class="project-top">
+              <div class="project-icon">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square project-link"></i>
+            </div>
+
+            <h3>More projects</h3>
+
+            <p>
+              Discover more experiments, applications,
+              source code and future innovations.
+            </p>
+
+            <div class="project-tags">
+              <span>Explore GitHub</span>
+              <span>Open Source</span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+      <div class="container">
+
+        <div class="glass-card contact-card reveal">
+
+          <span class="eyebrow">Get in touch</span>
+
+          <h2>Let's build something <span class="gradient">great.</span></h2>
+
+          <p>
+            Have an interesting idea, a project in mind,
+            or an opportunity to collaborate?
+            Let's connect and create something meaningful.
+          </p>
+
+          <a href="https://github.com/dimnic"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-primary">
+            <i class="fa-brands fa-github"></i>
+            Connect on GitHub
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+
+          <div class="socials">
+
+            <a href="https://github.com/dimnic"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+
+            <a href="https://dimnic.github.io"
+               aria-label="Portfolio">
+              <i class="fa-solid fa-globe"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="container">
+
+    <span>© <span id="year">2026</span> <strong>PRIME X - TECH</strong>. All rights reserved.</span>
+
+    <span>Designed & developed with <span class="gradient">precision.</span></span>
+
+  </footer>
+
+  <a href="#home" class="back-top" id="backTop"
+     aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+  <script>
+    // THEME SYSTEM
+
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+
+      themeToggle.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+      );
+
+      try {
+        localStorage.setItem('prime-theme', theme);
+      } catch (error) {
+        // Theme still works for the current page.
+      }
+    }
+
+    let savedTheme = null;
+
+    try {
+      savedTheme = localStorage.getItem('prime-theme');
+    } catch (error) {}
+
+    setTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+
+      menuToggle.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+
+    // SCROLL REVEAL
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+      observer.observe(element);
+    });
+
+
+    // BACK TO TOP
+
+    const backTop = document.getElementById('backTop');
+
+    function handleScroll() {
+      backTop.classList.toggle('show', window.scrollY > 500);
+    }
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true
+    });
+
+    handleScroll();
+
+
+    // ACTIVE NAVIGATION
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(link => {
+            const active = link.getAttribute('href') ===
+              '#' + entry.target.id;
+
+            link.classList.toggle('active', active);
+          });
+        }
+      });
+    }, {
+      rootMargin: '-30% 0px -60% 0px'
+    });
+
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+
+    // CURRENT YEAR
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+  </script>
+
 </body>
 </html>
